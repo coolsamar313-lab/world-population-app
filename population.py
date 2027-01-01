@@ -24,6 +24,4 @@ if total_population and death_rate_per_1000:
     print("=== OFFICIAL GLOBAL STATISTICS ===")
     print(f"Latest Verified World Population ({pop_year}): {int(total_population):,}")
     print(f"Annual Global Deaths ({death_year} rate): ~{estimated_annual_deaths:,}")
-    print(f"Average Real-Life Deaths Per Day: ~{deaths_per_day:,}")
-else:
-    print("Could not retrieve data right now. Please try again.")
+    print(f"Average Real-Life Deaths Per Day: ~t("Could not retrieve data right now. Please try again.")
