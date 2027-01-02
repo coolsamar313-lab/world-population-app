@@ -9,7 +9,7 @@ API_KEY = os.environ.get("GROQ_API_KEY", "")
 def ask_ai(prompt):
     if not API_KEY:
         return "⚠️ Missing GROQ_API_KEY! Add it in Render Environment Variables."
-    url = "https://" + "api." + "api." + "groq.com" + "/openai/v1/chat/completions"
+    url = "https://" + "api." + "groq.com" + "/openai/v1/chat/completions"
     payload = json.dumps({
         "model": "llama-3.3-70b-versatile",
         "messages": [{"role": "user", "content": prompt}]
