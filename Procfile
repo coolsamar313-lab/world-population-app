@@ -1,1 +1,1 @@
-web: gunicorn search_app:app
+web: gunicorn ai_app:app
