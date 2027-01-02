@@ -10,7 +10,7 @@ def search_web(query):
         return []
     encoded_query = urllib.parse.quote(query)
     # Queries Wikipedia's live search index (millions of articles)
-    url = f"https://wikipedia.org{encoded_query}&format=json&srlimit=10"
+    url = f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={encoded_query}&format=json&srlimit=10"
     req = urllib.request.Request(url, headers={"User-Agent": "AustinSearch/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=5) as response:
@@ -20,7 +20,7 @@ def search_web(query):
                 title = item["title"]
                 # Clean HTML highlight tags from snippet
                 snippet = item["snippet"].replace('<span class="searchmatch">', '').replace('</span>', '')
-                page_url = f"https://wikipedia.org{urllib.parse.quote(title.replace(' ', '_'))}"
+                page_url = f"https://en.wikipedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}"
                 results.append({
                     "title": title,
                     "url": page_url,
