@@ -10,7 +10,7 @@ CACHE = {}
 CACHE_TTL = 3600  # Cache results for 1 hour (3600 seconds)
 
 def get_world_bank_data(country_code, indicator):
-    url = f"https://worldbank.org{country_code}/indicator/{indicator}?format=json&per_page=5"
+    url = f"https://api.worldbank.org/v2/country/{country_code}/indicator/{indicator}?format=json&per_page=5"
     try:
         req = urllib.request.urlopen(url, timeout=5)
         data = json.loads(req.read().decode('utf-8'))
